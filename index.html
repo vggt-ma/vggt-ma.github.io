@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="VGGT-MA: Multi-Robot Dense SLAM with Uncalibrated Heterogeneous Cameras">
+<meta name="description" content="VGGT-MA: Calibration-Free Multi-Agent Dense SLAM for Heterogeneous Monocular Cameras">
 <title>VGGT-MA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -219,6 +219,8 @@ th.grp,td.grp{border-left:1px solid #DBDBDB}
 tbody tr.ours td{background:#F2F0FE;font-weight:700}
 tbody tr.ours td:first-child span{background:var(--grad3);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 td.b{font-weight:700}
+tbody tr.sep td{border-top:2px solid #DBDBDB}
+#bench th,#bench td{padding:.55rem .5rem}
 .table-note{margin-top:.85rem;font-size:.85rem;line-height:1.6;text-align:left}
 
 /* Figure */
@@ -297,7 +299,7 @@ footer .meta{margin-top:.35rem;font-size:.82rem}
 <div class="topbar" id="topbar"><div class="container"><a class="brand" href="#top">VGGT-MA</a><nav id="topnav"></nav><a class="btn btn-paper" data-link="paper" href="#">Paper</a></div></div>
 <nav class="pnav" id="pnav" aria-label="Sections"><span class="pnav-track"><span class="pnav-fill" id="pnav-fill"></span></span></nav>
 <header class="hero" id="top"><div class="container">
-  <h1 class="title"><span class="wordmark">VGGT-MA</span>: Multi-Robot Dense SLAM with Uncalibrated Heterogeneous Cameras</h1>
+  <h1 class="title"><span class="wordmark">VGGT-MA</span>: Calibration-Free Multi-Agent Dense SLAM for Heterogeneous Monocular Cameras</h1>
   <p class="authors">Anonymous Authors</p>
   <p class="venue">Under review</p>
   <div class="links">
@@ -314,7 +316,7 @@ footer .meta{margin-top:.35rem;font-size:.82rem}
   <p class="caption" id="teaser-caption"></p>
   <h3 class="subhead demo-head">Interactive Demo</h3>
   <div class="stage demo" id="demo-stage">
-    <canvas id="demo-canvas" aria-label="Interactive reconstruction of the four-robot team"></canvas>
+    <canvas id="demo-canvas" aria-label="Interactive reconstruction of the four-agent team"></canvas>
     <span class="stage-badge" id="demo-badge"></span>
     <div class="dm-tools"><div class="dm-seg" id="demo-kind" hidden><button type="button" data-v="pts" aria-pressed="true">Point cloud</button><button type="button" data-v="mesh">TSDF</button></div><button class="dm-btn" id="demo-reset" type="button">Reset view</button></div>
     <div class="dm-load" id="demo-load">Loading</div>
@@ -391,13 +393,13 @@ footer .meta{margin-top:.35rem;font-size:.82rem}
 <section class="section" id="bibtex" data-nav="BibTeX"><div class="container narrow"><div class="column">
   <h2>BibTeX</h2>
 <pre id="bib">@article{vggtma2026,
-  title  = {{VGGT-MA}: Multi-Robot Dense {SLAM} with Uncalibrated Heterogeneous Cameras},
+  title  = {{VGGT-MA}: Calibration-Free Multi-Agent Dense {SLAM} for Heterogeneous Monocular Cameras},
   author = {Anonymous Authors},
   year   = {2026}
 }</pre>
 </div></div></section>
 
-<footer><div class="container narrow">&copy; 2026 The VGGT-MA authors<p class="meta">Page layout adapted from the Nerfies and PointZero project pages. Last updated October 2026.</p></div></footer>
+<footer><div class="container narrow">&copy; 2026 The VGGT-MA authors<p class="meta">Page layout adapted from the Nerfies and PointZero project pages. Last updated December 2026.</p></div></footer>
 
 <script>
 /* Content configuration. Put media under assets/ and fill in src (and an
@@ -408,8 +410,8 @@ const LINKS = {paper: '', arxiv: '', code: '', video: ''};
 const STATS = [
   {value: '5', label: 'Datasets'},
   {value: '35', label: 'Scenes'},
-  {value: '2–4', label: 'Robots per team'},
-  {value: '13 GB', label: 'GPU memory, 4 robots'}
+  {value: '2–4', label: 'Agents per team'},
+  {value: '13 GB', label: 'GPU memory, 4 agents'}
 ];
 
 /* Our own results; an empty src shows a placeholder until the clip is rendered. */
@@ -1103,126 +1105,126 @@ const MEDIA = {
     {
       "group": "Heterogeneous cameras",
       "label": "Barn",
-      "name": "Barn, one robot with a different camera",
+      "name": "Barn, one agent with a different camera",
       "src": "assets/video/barn_het.mp4",
       "poster": "assets/thumb/barn_het.jpg"
     },
     {
       "group": "Heterogeneous cameras",
       "label": "Caterpillar",
-      "name": "Caterpillar, one robot with a different camera",
+      "name": "Caterpillar, one agent with a different camera",
       "src": "assets/video/caterpillar_het.mp4",
       "poster": "assets/thumb/caterpillar_het.jpg"
     },
     {
       "group": "Heterogeneous cameras",
       "label": "Ignatius",
-      "name": "Ignatius, one robot with a different camera",
+      "name": "Ignatius, one agent with a different camera",
       "src": "assets/video/ignatius_het.mp4",
       "poster": "assets/thumb/ignatius_het.jpg"
     },
     {
       "group": "Heterogeneous cameras",
       "label": "Truck",
-      "name": "Truck, one robot with a different camera",
+      "name": "Truck, one agent with a different camera",
       "src": "assets/video/truck_het.mp4",
       "poster": "assets/thumb/truck_het.jpg"
     },
     {
       "group": "Heterogeneous cameras",
       "label": "158686",
-      "name": "WaymoMA 158686, one robot with a different camera",
+      "name": "WaymoMA 158686, one agent with a different camera",
       "src": "assets/video/waymo_158686_het.mp4",
       "poster": "assets/thumb/waymo_158686_het.jpg"
     },
     {
-      "group": "Three robots",
+      "group": "Three agents",
       "label": "Caterpillar",
-      "name": "Caterpillar, three robots",
+      "name": "Caterpillar, three agents",
       "src": "assets/video/caterpillar_3a.mp4",
       "poster": "assets/thumb/caterpillar_3a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Barn",
-      "name": "Barn, four robots",
+      "name": "Barn, four agents",
       "src": "assets/video/barn_4a.mp4",
       "poster": "assets/thumb/barn_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Family",
-      "name": "Family, four robots",
+      "name": "Family, four agents",
       "src": "assets/video/family_4a.mp4",
       "poster": "assets/thumb/family_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Horse",
-      "name": "Horse, four robots",
+      "name": "Horse, four agents",
       "src": "assets/video/horse_4a.mp4",
       "poster": "assets/thumb/horse_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Caterpillar",
-      "name": "Caterpillar, four robots",
+      "name": "Caterpillar, four agents",
       "src": "assets/video/caterpillar_4a.mp4",
       "poster": "assets/thumb/caterpillar_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Ignatius",
-      "name": "Ignatius, four robots",
+      "name": "Ignatius, four agents",
       "src": "assets/video/ignatius_4a.mp4",
       "poster": "assets/thumb/ignatius_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Truck",
-      "name": "Truck, four robots",
+      "name": "Truck, four agents",
       "src": "assets/video/truck_4a.mp4",
       "poster": "assets/thumb/truck_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Francis",
-      "name": "Francis, four robots",
+      "name": "Francis, four agents",
       "src": "assets/video/francis_4a.mp4",
       "poster": "assets/thumb/francis_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "M60",
-      "name": "M60, four robots",
+      "name": "M60, four agents",
       "src": "assets/video/m60_4a.mp4",
       "poster": "assets/thumb/m60_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Panther",
-      "name": "Panther, four robots",
+      "name": "Panther, four agents",
       "src": "assets/video/panther_4a.mp4",
       "poster": "assets/thumb/panther_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Train",
-      "name": "Train, four robots",
+      "name": "Train, four agents",
       "src": "assets/video/train_4a.mp4",
       "poster": "assets/thumb/train_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Lighthouse",
-      "name": "Lighthouse, four robots",
+      "name": "Lighthouse, four agents",
       "src": "assets/video/lighthouse_4a.mp4",
       "poster": "assets/thumb/lighthouse_4a.jpg"
     },
     {
-      "group": "Four robots",
+      "group": "Four agents",
       "label": "Playground",
-      "name": "Playground, four robots",
+      "name": "Playground, four agents",
       "src": "assets/video/playground_4a.mp4",
       "poster": "assets/thumb/playground_4a.jpg"
     }
@@ -1407,21 +1409,35 @@ const MEDIA = {
 
 /* Benchmark table. null leaves a cell empty; the lowest value in each column is set in bold. */
 const BENCH = {
-  sub: 'Per-agent ATE on TNTMA (units of the reference trajectories) and WaymoMA (m), each agent aligned by Sim(3). Values of the baselines are those reported by CoMo3R-SLAM; CoMo3R-SLAM (our run) uses its default uncalibrated setting on the same keyframe protocol. Lower is better.',
-  groups: [['TNTMA', 4, 'blue'], ['WaymoMA', 4, 'orange']],
-  columns: ['Barn', 'Caterpillar', 'Ignatius', 'Truck', '158686', '134763', '153495', '106762'],
-  digits: [3, 3, 3, 3, 2, 2, 2, 2],
+  sub: "Per-agent ATE RMSE (each agent aligned individually on Sim(3)) on representative two-agent scenes, in meters on WaymoMA and in units of the COLMAP reference elsewhere. Top block: single-agent systems on the concatenated streams of both agents; bottom block: multi-agent systems. ×: tracking failure or unmerged agents; †: calibrated camera intrinsics; §: VGGT-Long on concatenated sequences; ¶: MUSt3R in multi-agent mode; RGB-D: uses depth input, all others RGB only. Lower is better.",
+  groups: [["TNTMA", 4, "blue"], ["WaymoMA (m)", 2, "orange"], ["TNTIntermediateMA", 2, "blue"], ["MipNeRF360MA", 3, "blue"]],
+  columns: ["Barn", "Caterpillar", "Ignatius", "Truck", "153495", "106762", "Family", "Lighthouse", "Bicycle", "Flowers", "Treehill"],
+  digits: [3, 3, 3, 3, 2, 2, 3, 3, 3, 3, 3],
   rows: [
-    ['CP-SLAM', 4.972, 5.873, 6.178, 6.250, 12.28, 10.29, null, 32.64],
-    ['CCM-SLAM', null, null, 3.546, 2.248, 2.17, 3.81, 22.92, 5.44],
-    ['MAGiC-SLAM', 0.519, 0.349, 0.356, 0.316, 2.41, 4.47, 6.11, 15.74],
-    ['MAC-Ego3D', null, 0.361, null, 0.374, 8.18, 9.26, 11.98, null],
-    ['MNE-SLAM', 0.152, 0.155, 0.162, 0.190, 3.75, 5.05, 7.29, 5.67],
-    ['MultiSlam-DiffPose', 0.221, 0.148, 0.167, 0.035, 1.81, 2.61, null, null],
-    ['CoMo3R-SLAM', 0.051, 0.102, 0.144, 0.053, 1.77, 1.97, 3.49, 5.00],
-    ['CoMo3R-SLAM (our run)', 0.061, 0.078, 0.063, 0.045, null, null, null, null]
+    ["MASt3R-SLAM", 0.053, 0.089, 0.057, 0.053, 2.56, 1.91, 0.078, "×", 0.169, "×", 0.148],
+    ["DPVO†", 1.766, 2.444, 3.434, 2.737, 2.06, 4.83, 2.889, 3.243, 2.582, 3.359, 3.659],
+    ["SLAM3R", 2.122, 0.577, 0.278, 2.073, 18.72, 37.87, 0.113, 0.678, 0.633, "×", 2.666],
+    ["MUSt3R", 0.143, 0.095, 0.087, 0.07, 15.65, 26.01, 0.078, 0.173, 0.109, 0.368, 0.169],
+    ["CUT3R", 0.527, 0.4, 0.184, 0.205, 11.68, 13.51, 0.096, 0.43, 0.136, 3.028, 0.517],
+    ["TTT3R", 1.484, 0.146, 0.146, 0.153, 16.56, 13.98, 0.103, 0.177, 0.148, 3.066, 0.625],
+    ["StreamVGGT", 0.363, 0.195, 0.284, 0.181, 18.84, 30.34, 0.239, 0.344, 0.196, 1.671, 0.282],
+    ["STream3R", 0.195, 0.104, 0.151, 0.09, 16.92, 31.65, 0.094, 0.112, 0.108, 1.507, 0.163],
+    ["WinT3R", 0.413, 0.504, 0.171, 0.156, 11.08, 27.14, 0.13, 0.228, 0.135, 1.551, 0.238],
+    ["VGGT-SLAM", 0.073, 0.09, 0.139, 0.071, 19.98, 5.47, 0.039, 0.808, 0.056, 0.223, 0.109],
+    ["VGGT-SLAM 2.0", 0.036, 0.052, 0.066, 0.032, 2.37, 3.18, 0.03, 0.074, 0.044, 0.225, 0.103],
+    ["VGGT-Long§", 0.065, 0.07, 0.053, 0.035, 6.6, 5.24, 0.04, 0.087, 0.051, 0.182, 0.065],
+    "-",
+    ["CP-SLAM (RGB-D)", "×", 3.445, "×", "×", 17.9, "×", "×", "×", 3.518, 3.341, 3.675],
+    ["CCM-SLAM", "×", "×", "×", "×", "×", "×", "×", "×", "×", "×", "×"],
+    ["MAGiC-SLAM (RGB-D)", "×", "×", "×", "×", "×", "×", "×", "×", "×", "×", "×"],
+    ["MAC-Ego3D (RGB-D)", 3.187, 3.394, 3.511, 3.547, 15.85, 20.84, 3.336, 3.503, 3.528, 3.33, 3.638],
+    ["MultiSlam-DiffPose†", "×", 2.301, 1.506, 1.255, 1.6, "×", 0.946, 2.518, 2.92, 3.383, "×"],
+    ["MAGS-SLAM†", 1.137, "×", "×", "×", "×", "×", 0.368, 2.44, 0.965, 3.156, 3.179],
+    ["CoMA-SLAM (RGB-D)", "×", "×", 3.14, 1.328, "×", "×", "×", "×", 2.967, "×", "×"],
+    ["MUSt3R¶", 0.162, 0.114, 0.105, 0.09, 13.7, 17.4, 0.07, 0.168, 0.108, 0.17, 0.15],
+    ["CoMo3R-SLAM", 0.067, 0.105, 0.082, 0.076, 12.85, "×", 0.094, "×", 0.258, 0.938, 0.262]
   ],
-  ours: ['VGGT-MA (ours)', 0.025, 0.027, 0.040, 0.032, 1.22, 0.99, 1.51, 1.25]
+  ours: ["VGGT-MA (ours)", 0.008, 0.013, 0.013, 0.007, 1.47, 1.68, 0.014, 0.055, 0.014, 0.147, 0.034]
 };
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -1545,11 +1561,11 @@ chips(document.getElementById('results-chips'), [{items: [{label: 'All', all: tr
     st.hidden = !!all; grid.hidden = !all;
     if (all) {                                         // every scene, dataset at the bottom right; click to enlarge
       clear(grid); grid.append(...MEDIA.traj.map(x => { const t = tile(x, x.group); t.classList.add('traj'); return t; }));
-      cap.innerHTML = `<span class="fig-no">Figure 3.</span> Keyframe trajectories in top view, coloured by position error (units of the reference trajectory), reference dashed; in each panel, left: each robot alone, aligned separately; middle and right: CoMo3R-SLAM and VGGT-MA with both robots under one Sim(3) alignment. Click a panel to enlarge.`;
+      cap.innerHTML = `<span class="fig-no">Figure 3.</span> Keyframe trajectories in top view, coloured by position error (units of the reference trajectory), reference dashed; in each panel, left: each agent alone, aligned separately; middle and right: CoMo3R-SLAM and VGGT-MA with both agents under one Sim(3) alignment. Click a panel to enlarge.`;
       return;
     }
     stage(st, it, it.name);
-    document.getElementById('traj-caption').innerHTML = `<span class="fig-no">Figure 3.</span> ${esc(it.group)}, ${esc(it.name)}: keyframe trajectories in top view, coloured by position error (units of the reference trajectory), reference dashed. Left: each robot alone, aligned separately; middle and right: both robots under one Sim(3) alignment.`;
+    document.getElementById('traj-caption').innerHTML = `<span class="fig-no">Figure 3.</span> ${esc(it.group)}, ${esc(it.name)}: keyframe trajectories in top view, coloured by position error (units of the reference trajectory), reference dashed. Left: each agent alone, aligned separately; middle and right: both agents under one Sim(3) alignment.`;
   }, true);
 })();
 chips(document.getElementById('agents-chips'), [...new Set(MEDIA.agents.map(a => a.group))].map(g => ({title: g, items: MEDIA.agents.filter(a => a.group === g).map(a => ({label: a.label, a}))})),
@@ -1586,18 +1602,20 @@ chips(document.getElementById('cmp3d-chips'), [{items: MEDIA.cmp3d.map(c => ({la
 
 /* Benchmarks */
 (function () {
-  const all = [...BENCH.rows, BENCH.ours];
+  const all = [...BENCH.rows.filter(r => r !== '-'), BENCH.ours];
   const best = BENCH.columns.map((_, j) => {
     const v = all.map(r => r[j + 1]).filter(x => typeof x === 'number');
     return v.length ? Math.min(...v) : null;
   });
   const starts = new Set(); let k = 0; BENCH.groups.forEach(([, n]) => { starts.add(k); k += n; });
   const td = (v, j) => `<td class="${[starts.has(j) ? 'grp' : '', v != null && v === best[j] ? 'b' : ''].join(' ').trim()}">${v == null ? '&ndash;' : esc(typeof v === 'number' && BENCH.digits ? v.toFixed(BENCH.digits[j]) : v)}</td>`;
-  const tr = (r, ours) => `<tr${ours ? ' class="ours"' : ''}><td>${ours ? `<span>${esc(r[0])}</span>` : esc(r[0])}</td>${r.slice(1).map(td).join('')}</tr>`;
+  let sep = false;
+  const tr = (r, ours) => { if (r === '-') { sep = true; return ''; } const c = [ours ? 'ours' : '', sep ? 'sep' : ''].join(' ').trim(); sep = false;
+    return `<tr${c ? ` class="${c}"` : ''}><td>${ours ? `<span>${esc(r[0])}</span>` : esc(r[0])}</td>${r.slice(1).map(td).join('')}</tr>`; };
   document.getElementById('bench').innerHTML =
     '<thead><tr><th></th>' + BENCH.groups.map(([g, n]) => `<th class="grp" colspan="${n}">${esc(g)}</th>`).join('') + '</tr>' +
     '<tr><th>Method</th>' + BENCH.columns.map((c, j) => `<th${starts.has(j) ? ' class="grp"' : ''}>${esc(c)}</th>`).join('') + '</tr></thead>' +
-    '<tbody>' + BENCH.rows.map(r => tr(r, false)).join('') + tr(BENCH.ours, true) + '</tbody>';
+    '<tbody>' + BENCH.rows.map(r => tr(r, false)).join('') + (sep = true, tr(BENCH.ours, true)) + '</tbody>';
   document.getElementById('bench-note').innerHTML = `<span class="fig-no">Table 1.</span> ${esc(BENCH.sub)}`;
 })();
 
@@ -1670,9 +1688,9 @@ const MESH = true;                                        // Point cloud / TSDF 
 const COLS = ['#2674C8', '#C23B83', '#2E9E5B', '#7D52BA'], LOOP = '#E8742A';   // robot colours of the videos
 // ATE in units of the reference trajectory; per robot alone and in the team; team = the four robots under one alignment
 const ATE = {alone: [0.0766, 0.0553, 0.0659, 0.0734], joint: [0.0213, 0.0229, 0.0258, 0.0465], teamLoop: 0.0993, teamJoint: 0.0375};
-const MAPS = [0, 1, 2, 3].map(r => ({file: `alone${r}`, label: `Robot ${r + 1}`, robots: [r], ate: [ATE.alone[r]]}))
-  .concat([{file: 'team2', label: 'Robots 1–2', robots: [0, 1], ate: [0.0337, 0.0372]}, {file: 'team3', label: 'Robots 1–3', robots: [0, 1, 2], ate: [0.0339, 0.0273, 0.0363]},
-           {file: 'team4', label: 'Robots 1–4', robots: [0, 1, 2, 3], ate: ATE.joint}]);
+const MAPS = [0, 1, 2, 3].map(r => ({file: `alone${r}`, label: `Agent ${r + 1}`, robots: [r], ate: [ATE.alone[r]]}))
+  .concat([{file: 'team2', label: 'Agents 1–2', robots: [0, 1], ate: [0.0337, 0.0372]}, {file: 'team3', label: 'Agents 1–3', robots: [0, 1, 2], ate: [0.0339, 0.0273, 0.0363]},
+           {file: 'team4', label: 'Agents 1–4', robots: [0, 1, 2, 3], ate: ATE.joint}]);
 let FR = .05;                                                // frustum depth: set from the camera circle (display units)
 const RIG = {c: new THREE.Vector3(), R: 1};                    // centre and mean radius of the keyframe cameras (joint state)
 
@@ -1866,8 +1884,8 @@ function setT(t) {
   const st = T < 1 - 1e-3 ? 0 : T < 1.5 ? 1 : T < 2.5 ? 2 : 3;
   labels.forEach((s, i) => s.classList.toggle('on', i === st));
   if (mode !== 'opt') return;
-  const who = solo < 0 ? 'Four robots' : `Robot ${solo + 1}`;
-  badge.textContent = [`${who}, mapping`, solo < 0 ? 'Own frames' : `Robot ${solo + 1}, own frame`, 'One-loop alignment', 'Joint optimization'][st];
+  const who = solo < 0 ? 'Four agents' : `Agent ${solo + 1}`;
+  badge.textContent = [`${who}, mapping`, solo < 0 ? 'Own frames' : `Agent ${solo + 1}, own frame`, 'One-loop alignment', 'Joint optimization'][st];
   table(st); caption(st);
 }
 function tFromX(x) { const b = rail.getBoundingClientRect(); return (x - b.left) / b.width * 3; }
@@ -1882,17 +1900,17 @@ tl.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'A
 function table(st) {
   const f = x => x == null ? '&ndash;' : x.toFixed(3), on = j => (j === Math.max(0, st - 1) ? ' class="on"' : '');
   const rows = [['<em class="l">Own frames</em><em class="s">Own</em>', ATE.alone, null], ['<em class="l">One-loop alignment</em><em class="s">One loop</em>', ATE.alone, ATE.teamLoop], ['<em class="l">Joint optimization</em><em class="s">Joint</em>', ATE.joint, ATE.teamJoint]];
-  ateBox.innerHTML = '<table><tr><th>ATE</th>' + COLS.map((c, r) => `<th><i style="background:${c}"></i><em class="l">Robot </em>${r + 1}</th>`).join('') + '<th class="team">Team</th></tr>' +
+  ateBox.innerHTML = '<table><tr><th>ATE</th>' + COLS.map((c, r) => `<th><i style="background:${c}"></i><em class="l">Agent </em>${r + 1}</th>`).join('') + '<th class="team">Team</th></tr>' +
     rows.map(([name, v, team], j) => `<tr${on(j)}><td>${name}</td>${v.map(x => `<td>${f(x)}</td>`).join('')}<td class="team">${f(team)}</td></tr>`).join('') + '</table>';
 }
 function caption(st) {
-  const fig = `<span class="fig-no">Figure 2.</span> TNTMA, ${SCENE}, four robots, each with one contiguous part of the sequence; frusta are keyframes. `;
+  const fig = `<span class="fig-no">Figure 2.</span> TNTMA, ${SCENE}, four agents, each with one contiguous part of the sequence; frusta are keyframes. `;
   cap.innerHTML = fig + [
-    'Mapping: each robot builds its map alone, keyframe by keyframe, in its own frame.',
-    'Own frames: every frame starts at that robot\'s first camera, so the four maps lie on top of each other at different poses and scales.',
-    'One-loop alignment: each map is moved, as a whole, onto the team at its first inter-robot loop (orange keyframes). The maps meet there and drift apart elsewhere: each carries its own drift, which no rigid placement removes.',
-    'Joint optimization: all inter-robot loops (orange) and all keyframes in one graph; every keyframe and the pixels it sees move to the team solution.'][st] +
-    ' ATE in units of the reference trajectory; team: the four robots under one alignment. Click a robot to replay it alone; drag the view to rotate, scroll to zoom.';
+    'Mapping: each agent builds its map alone, keyframe by keyframe, in its own frame.',
+    'Own frames: every frame starts at that agent\'s first camera, so the four maps lie on top of each other at different poses and scales.',
+    'One-loop alignment: each map is moved, as a whole, onto the team at its first inter-agent loop (orange keyframes). The maps meet there and drift apart elsewhere: each carries its own drift, which no rigid placement removes.',
+    'Joint optimization: all inter-agent loops (orange) and all keyframes in one graph; every keyframe and the pixels it sees move to the team solution.'][st] +
+    ' ATE in units of the reference trajectory; team: the four agents under one alignment. Click an agent to replay it alone; drag the view to rotate, scroll to zoom.';
 }
 
 /* play: mapping -> own frames -> one-loop alignment -> joint optimization */
@@ -1917,7 +1935,7 @@ const whoBox = $('demo-who'), whoBtns = [];
 [-1, 0, 1, 2, 3].forEach(r => {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'dm-robot';
   if (r >= 0) b.style.setProperty('--c', COLS[r]);
-  b.innerHTML = r < 0 ? '<i class="all"></i>All robots' : `<i></i>Robot ${r + 1}`;
+  b.innerHTML = r < 0 ? '<i class="all"></i>All agents' : `<i></i>Agent ${r + 1}`;
   b.addEventListener('click', () => pickWho(r)); whoBox.append(b); whoBtns.push([b, r]);
 });
 function pickWho(r) {
@@ -2001,7 +2019,7 @@ async function showMap(k) {
   mapBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === k)));
   badge.textContent = m.robots.length === 1 ? `${m.label} alone` : `${m.label}, joint`;
   const f = x => x == null ? '&ndash;' : x.toFixed(3);
-  ateBox.innerHTML = '<table><tr><th>ATE</th>' + m.robots.map(r => `<th><i style="background:${COLS[r]}"></i><em class="l">Robot </em>${r + 1}</th>`).join('') + '</tr>' +
+  ateBox.innerHTML = '<table><tr><th>ATE</th>' + m.robots.map(r => `<th><i style="background:${COLS[r]}"></i><em class="l">Agent </em>${r + 1}</th>`).join('') + '</tr>' +
     `<tr class="on"><td>${esc(m.label)}</td>${m.robots.map((r, j) => `<td>${f(m.ate && m.ate[j])}</td>`).join('')}</tr></table>`;
   cap.innerHTML = `<span class="fig-no">Figure 2.</span> TNTMA, ${SCENE}: ` + (m.robots.length === 1
     ? `the dense map ${m.label.toLowerCase()} builds alone (its own run and dense alignment), placed in the team frame by its best similarity transform.`
